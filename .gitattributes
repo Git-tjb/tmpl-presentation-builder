@@ -10,3 +10,12 @@
 *.docx binary
 *.xlsx binary
 *.pptx binary
+*.potx binary
+*.ppt binary
+*.ico binary
+*.emf binary
+*.wmf binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary

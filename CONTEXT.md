@@ -9,11 +9,11 @@ content written, from cited sources only, and revised for the audience; only the
 ## Stage Map
 | Stage | Does | Reads | Writes |
 | --- | --- | --- | --- |
-| `01_brief-sources` | Turns the operator's brief into a structured brief and registers every source | `_config/brief.md`, `_config/sources/` | `stages/01_brief-sources/output/` |
+| `01_brief-sources` | Turns the operator's brief into a structured brief, registers every source, and settles the brand (existing package, operator's links, quick search, questions) | `_config/brief.md`, `_config/sources/`, `_config/brand/` | `stages/01_brief-sources/output/` |
 | `02_ghost-deck` | Writes the storyline: one row per slide with role, headline and planned evidence | 01 output | `stages/02_ghost-deck/output/` |
 | `03_mockup-gaps` | Assigns layouts, labels every block, renders a grey-box mockup, lists evidence gaps | 01 and 02 output | `stages/03_mockup-gaps/output/` |
 | `04_write` | Writes slide content from sources only, with superscript citations and source footers, then revises it until it is clear for the audience and in the operator's style | 01 and 03 output, `_config/writing-style.md` | `stages/04_write/output/` |
-| `05_build` | Builds the branded deck file and checks it against the quality guidelines | 03 and 04 output, `_config/brand.md` | `stages/05_build/output/` |
+| `05_build` | Builds the branded deck file, checks it against the quality guidelines, and saves a reusable brand package | 03 and 04 output, 01's `brand/` | `stages/05_build/output/` |
 | `06_retro` | Records what worked and what the contracts got wrong | All stage outputs | `stages/06_retro/output/` |
 
 ## Stage Discipline
@@ -25,6 +25,10 @@ asks for and adds it to `_config/sources/`, then reruns `01_brief-sources` (to r
 `02_ghost-deck` (headlines may change) and `03_mockup-gaps`. A rerun replaces that stage's output. Move to
 `04_write` when the gap list is empty, or when the operator accepts each remaining gap as a visible
 placeholder.
+
+**Brand reuse.** `05_build` saves `output/brand-package/`: the brand profile, its sources, its assets and how
+the brand was applied. Copying its contents into a new instance's `_config/brand/` makes `01_brief-sources`
+use it as it is, with no search and no questions.
 
 **The citation rule holds at every stage.** No number, date, quote or factual claim is ever invented. See
 `_config/citation-rule.md`.

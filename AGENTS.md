@@ -11,6 +11,7 @@ separately and bring the sources back. An instance serves the project named in `
 Read `CONTEXT.md` for the stage map and how to run a stage.
 
 ## Setup
-Run `setup/questionnaire.md` once to configure `_config/brand.md`.
+None required. `01_brief-sources` settles the brand: from a brand package in `_config/brand/` if there is
+one, otherwise from the operator's links, a quick search and `setup/questionnaire.md`.
 A dry run in this template folder uses fixture or made-up inputs only. Real project data goes only into an
 instance.

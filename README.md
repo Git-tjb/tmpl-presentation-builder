@@ -37,12 +37,12 @@ CLAUDE.md            points Claude Code at AGENTS.md
 CONTEXT.md           stage map, stage rules, the evidence loop
 status.yml           workflow settings (manual trigger, pipeline)
 setup/
-  questionnaire.md   one-time brand setup questions
-  starter-files.yml  optional files to copy into a new instance
+  questionnaire.md   brand questions, asked only for what nothing else settled
+  starter-files.yml  used by optional setup tooling; you can ignore it
 _config/             everything you supply or tune (see below)
   brief.md           your brief for this deck
   sources/           your source documents
-  brand.md, brand/   your brand settings and files
+  brand/             a brand package to reuse, or your brand files and links (optional)
   writing-style.md   your writing style, or a pointer to your style guide
   ...                deck types, slide layouts, citation rule, quality rules, diagram rules, retro format
 stages/
@@ -58,51 +58,70 @@ Each deck gets its own copy of this template, called an **instance**. Don't run 
 template repo itself. Its `.gitignore` drops all stage output, and real project data doesn't belong in a
 template.
 
-You can create an instance in any of these ways:
+You can create an instance either way:
 
 - **On GitHub:** if the repo is set up as a template repository, click **Use this template**, create a
   **private** repo named for the deck, and clone it.
 - **Without GitHub:** clone or download this repo into a new folder named for the deck, then delete its
   `.git` folder and run `git init` if you want version control.
-- **On a machine with the workshop scripts:** run `New-Workspace.ps1 -Template presentation-builder
-  -Project <project>`. It creates the instance and fills in `status.yml`.
 
-**If you created the instance by hand,** do two things:
+Then, in your copy:
 
 - Remove the lines under "Template in development" from `.gitignore`. Otherwise git ignores the stage
-  output (the decks you build) in your copy.
-- Optionally fill in `project:` in `status.yml`.
+  output (the decks you build).
+- Optionally put a project name in `project:` in `status.yml`. The other blank fields there can stay
+  blank.
 
 Keep the instance private if your sources are confidential.
 
-### 2. Add your brand (one time)
+### 2. Brand: reuse a package, give links, or let it search
 
-The brand controls **how the deck looks**: colors, fonts, logo and assets. It never changes the slide
+The brand controls **how the deck looks and sounds**: identity and logo, colors, fonts, iconography,
+imagery, tone of voice, and the visual template the theme comes from. It never changes the slide
 structure. Every slide is built on the role layouts in `_config/slide-roles-and-layouts.md`, not on the
 layouts inside your corporate template.
 
-1. Put your corporate files in `_config/brand/`:
-   - a PowerPoint template (`.potx` or `.pptx`)
-   - logo files
-   - an icon set or diagram shape library, if you have them
-   - a brand guidelines PDF, if you have one
-2. Ask the agent to run the setup: *"Run setup/questionnaire.md with me."* It asks eight questions and
-   fills in `_config/brand.md`:
-   - template file
-   - hex colors, including which color shows emphasis and which marks "changed" in diagrams
-   - headline and body fonts, with a fallback
-   - logo placement
-   - other assets
-   - slide size
-   - default deck mode
-   - required footer items, such as a classification label or page numbers
+You don't have to run a setup. Stage `01_brief-sources` settles the brand as part of the brief, in this
+order, and stops as soon as every aspect is settled:
 
-   Or fill in the table in `_config/brand.md` yourself.
+1. **A brand package in `_config/brand/`.** If `_config/brand/brand.md` is filled in, it is used as it
+   is: no search and no questions. This is how you reuse the brand from an earlier deck (see
+   [Reusing a brand package](#reusing-a-brand-package)).
+2. **A package stored somewhere else.** If `_config/brand/` is empty, the agent asks whether you have a
+   brand package from an earlier deck and where it is, and copies it in.
+3. **Your links and files.** Links to brand guidelines, tone of voice, logos, icons, color schemes or slide
+   templates, in the brief's Brand field or in `_config/brand/links.md`. Files (a `.potx`/`.pptx`
+   template, logos, an icon set, a guidelines PDF) dropped into `_config/brand/`.
+4. **A quick search.** For anything still open, the agent searches the organization's official material:
+   brand guidelines, press or media kits, published templates, the official website. It records which
+   source it used for which aspect and never guesses a color or font. It can't reach internal sites, so
+   it asks you about those instead.
+5. **A few questions.** Whatever is still open, it asks you, using `setup/questionnaire.md`, for those
+   aspects only.
 
-**If every deck you make uses the same brand,** fill in `_config/brand/` and `_config/brand.md` once in
-your own copy of the template (a private fork). Each new instance then starts with the brand already
-filled in. Don't commit a confidential corporate template to a repo that people outside your company can
-see.
+At the stage 01 review you check `brand/brand-sources.md`: which source was used for each aspect, and
+any open questions.
+
+**If every deck you make uses the same brand,** fill in `_config/brand/` once in your own copy of the
+template (a private fork), or keep a brand package and copy it in each time. Don't commit a confidential
+corporate template to a repo that people outside your company can see.
+
+### Reusing a brand package
+
+Stage `05_build` saves `stages/05_build/output/brand-package/` next to the deck:
+
+```text
+brand-package/
+  brand.md           the brand profile: every aspect and its source, plus how the build applied it
+                     (theme file, chart, diagram, table and placeholder styling)
+  brand-sources.md   which source settled each aspect
+  assets/            the template, logos, icons and other brand files the deck used
+```
+
+It holds brand only, with no deck content or sources, so it's safe to keep and reuse. Save it wherever
+you keep reusable material. For the next deck for the same organization, or with the same visual
+treatment, copy the **contents** of `brand-package/` into the new instance's `_config/brand/` before
+running stage 01. The new deck then starts with the same look and tone, and stage 01 skips the search.
 
 **Your own rules.** If your organization has its own deck rules, edit the matching file in `_config/`:
 
@@ -135,6 +154,7 @@ exception is the citation rule, which always applies.
   - whether you'll present the deck or send it as a pre-read
   - what you already believe the answer is
   - any constraints
+  - the brand: whose brand the deck uses, and links to any brand materials you have (or say "search")
 
   Anything you leave out is marked `[not stated]`. The agent doesn't guess it.
 - **`_config/sources/`:** put in the documents the deck may draw on, such as reports, data exports,
@@ -187,11 +207,11 @@ The deck is built **argument first**:
 
 | Stage | What it does | What it needs (inputs) | What it produces | Your check before the next stage |
 | --- | --- | --- | --- | --- |
-| `01_brief-sources` | Turns your brief into a structured brief with a one-sentence key question, then logs every source and pulls usable facts with page references and verbatim excerpts | `_config/brief.md`, `_config/sources/` (plus deck types, citation rule) | `brief.md`, `source-register.md` | Is the key question the one the audience actually has? Is the ask right? Skim the facts for misreads. |
+| `01_brief-sources` | Turns your brief into a structured brief with a one-sentence key question, then logs every source and pulls usable facts with page references and verbatim excerpts. Settles the brand: existing package, your links, a quick search, then questions | `_config/brief.md` (including the Brand field), `_config/sources/`, `_config/brand/` (plus deck types, citation rule) | `brief.md`, `source-register.md`, `brand/` (profile, sources, assets) | Is the key question the one the audience actually has? Is the ask right? Skim the facts for misreads. Check the brand sources and answer any open questions. |
 | `02_ghost-deck` | Writes the storyline: one row per slide with its role and a full-sentence headline that makes a claim; figures only from the fact table | 01's `brief.md` and `source-register.md` (plus deck structures, slide roles) | `ghost-deck.md` | Read only the headlines. Would the audience know what to think and do? Reorder, rewrite or cut. |
 | `03_mockup-gaps` | Picks a layout for each slide, labels every block (point, form, evidence status, source), draws a grey-box mockup, and lists missing evidence | 01 and 02 outputs (plus slide layouts, diagram standards, quality rules) | `mockup.md`, `mockup.html`, `gaps.md` | Open `mockup.html`, read `gaps.md`. Either **gather and loop** or **accept and fill** (see below). |
-| `04_write` | Writes the content of every block from facts in the register only, with a superscript citation on each figure, source footers and speaker notes. Then runs a quality loop: reviews and revises every line until it is clear for this audience and in your writing style, without changing a fact | 03's `mockup.md` and `gaps.md`, 01's register and brief, `_config/writing-style.md` (plus citation rule, quality guidelines) | `deck-content.md`, `write-log.md` | Spot-check at least three figures against the register. Read a few slides as the audience would, then the log: undo any revision that changed meaning. |
-| `05_build` | Builds the deck: role layouts, your brand theme, native charts and diagrams, live footer links, speaker notes; then checks it against the quality rules | 04's `deck-content.md`, 03's `mockup.md`, 01's brief, `_config/brand.md` and `_config/brand/` | `<deck-name>.pptx`, `build-check.md` | Open the deck, read the headlines in slide sorter view, and click three footer links. |
+| `04_write` | Writes the content of every block from facts in the register only, with a superscript citation on each figure, source footers and speaker notes. Then runs a quality loop: reviews and revises every line until it is clear for this audience, in the brand's tone and your writing style, without changing a fact | 03's `mockup.md` and `gaps.md`, 01's register, brief and brand tone of voice, `_config/writing-style.md` (plus citation rule, quality guidelines) | `deck-content.md`, `write-log.md` | Spot-check at least three figures against the register. Read a few slides as the audience would, then the log: undo any revision that changed meaning. |
+| `05_build` | Builds the deck: role layouts, your brand theme, native charts and diagrams, live footer links, speaker notes; then checks it against the quality rules and saves a reusable brand package | 04's `deck-content.md`, 03's `mockup.md`, 01's brief and `brand/` | `<deck-name>.pptx`, `build-check.md`, `brand-package/` | Open the deck, read the headlines in slide sorter view, and click three footer links. Save the brand package for reuse. |
 | `06_retro` | Records what worked, what each stage's instructions got wrong, how many loop rounds ran, and which layouts were missing | all stage outputs | `retro.md` | Edit it. It feeds the next version of the template. |
 
 ### The evidence loop
@@ -216,6 +236,8 @@ stage. See `_config/citation-rule.md` for the full rule and its edge cases.
 ## Known limits
 
 - `05_build` names the file it must produce but not the tool that produces it. Trial runs will decide.
+- The brand search needs an agent with web access. Without it, or for internal brand sites, stage 01
+  asks you instead.
 - The five citation edge cases (E1 to E5) in `_config/citation-rule.md` are proposals that haven't been
   confirmed yet.
 - The reading-density defaults in `_config/quality-guidelines.md` are starting values, not values taken

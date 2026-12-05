@@ -19,7 +19,9 @@ template is built from, especially while the template is in trial.
    confirm or change them.
 4. Record which layouts were used, which were missing, and which quality defaults were broken and why.
 5. Record how the deck file was produced in `05_build`, so the contract can name it later.
-6. Keep Generalizable Lessons free of project, client and person names.
+6. Record how the brand was settled in `01_brief-sources` (existing package, operator, search,
+   questionnaire), which aspects were hard to find, and whether the saved brand package was complete.
+7. Keep Generalizable Lessons free of project, client and person names.
 
 ## Outputs
 | File | Destination |
