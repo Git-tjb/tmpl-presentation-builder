@@ -1,4 +1,4 @@
-# Stage 06: Build
+# Stage 05: Build
 
 **Purpose:** Produce the deck file: the approved content, in the role layouts, with the brand applied.
 Brand supplies colors, type, logo and assets; it never changes the layout, the headline or the content.
@@ -6,7 +6,7 @@ Brand supplies colors, type, logo and assets; it never changes the layout, the h
 ## Inputs
 | Layer | Path | Use |
 | --- | --- | --- |
-| 4 | `../05_writing-check/output/deck-content.md` | the content, final |
+| 4 | `../04_write/output/deck-content.md` | the content, final |
 | 4 | `../03_mockup-gaps/output/mockup.md` | layout ID and block placement per slide |
 | 4 | `../01_brief-sources/output/brief.md` | deck mode |
 | 3 | `../../_config/brand.md` and `../../_config/brand/` | colors, fonts, logo, assets, footer items |

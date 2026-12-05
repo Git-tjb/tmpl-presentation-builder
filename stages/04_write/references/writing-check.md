@@ -1,7 +1,7 @@
 # Writing Check for Slides
 
-Adapted for slides from the workshop's humanize-writing pass. Two changes from that pass: it never adds
-detail (the citation rule decides what is allowed), and slide structure is exempt from list rules.
+The tells part of `04_write`'s quality bar, adapted for slides from a humanize-writing pass. Two changes
+from that pass: it never adds detail (the citation rule decides what is allowed), and slide structure is exempt from list rules.
 
 ## 1. Vocabulary
 | Tier | Examples | Fix |

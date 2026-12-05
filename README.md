@@ -43,9 +43,10 @@ _config/             everything you supply or tune (see below)
   brief.md           your brief for this deck
   sources/           your source documents
   brand.md, brand/   your brand settings and files
+  writing-style.md   your writing style, or a pointer to your style guide
   ...                deck types, slide layouts, citation rule, quality rules, diagram rules, retro format
 stages/
-  01_brief-sources/ ... 07_retro/   one folder per stage: CONTEXT.md, references/, output/
+  01_brief-sources/ ... 06_retro/    one folder per stage: CONTEXT.md, references/, output/
 docs/                design doc and iteration notes for people maintaining the template
 ```
 
@@ -107,12 +108,21 @@ see.
 
 | Kind of rule | File |
 | --- | --- |
-| Writing style | `_config/quality-guidelines.md` |
+| Writing style and house style guide | `_config/writing-style.md` (see below) |
+| Slide quality defaults (text size, density, specific text) | `_config/quality-guidelines.md` |
 | Citation format | `_config/citation-rule.md` |
 | Diagram conventions | `_config/diagram-standards.md` |
 | Approved deck structures | `_config/deck-types-and-structures.md` |
 
-Every stage reads these files, so a change applies to the whole workflow.
+The stages read these files on every run, so a change applies to every deck made after it.
+
+**Your writing style.** Stage `04_write` revises the content until it is clear for the deck's audience and
+written the way you want. Tell it how you want it written in `_config/writing-style.md`: voice and tone,
+we/you/impersonal, spelling and number conventions, preferred and banned terms, acronyms your audience
+already knows, and headline style. If you already have a style guide (corporate, team or your own), put
+the file in `_config/` and name it in the first row. Anything you leave blank falls back to the defaults
+in `_config/quality-guidelines.md`. Where your style and a default conflict, your style wins. The one
+exception is the citation rule, which always applies.
 
 ### 3. Write the brief and add sources (each deck)
 
@@ -155,13 +165,13 @@ and stops. Review the output and edit it in place if needed. Then ask for the ne
 loses track of where it is, ask it to reread `AGENTS.md` and `CONTEXT.md` and list which stage outputs
 already exist.
 
-The final stage, `06_build`, has to create a `.pptx` file. Make sure your agent can do that, for
+The build stage, `05_build`, has to create a `.pptx` file. Make sure your agent can do that, for
 example with Python and `python-pptx`, or with a PowerPoint skill or plugin.
 
 ## The workflow
 
 ```text
-01 Brief & sources -> 02 Ghost deck -> 03 Mockup & gaps -+-> 04 Fill -> 05 Writing check -> 06 Build -> 07 Retro
+01 Brief & sources -> 02 Ghost deck -> 03 Mockup & gaps -+-> 04 Write (quality loop) -> 05 Build -> 06 Retro
         ^                                                |
         +------- gaps open: add sources, rerun 01-03 ----+
 ```
@@ -180,10 +190,9 @@ The deck is built **argument first**:
 | `01_brief-sources` | Turns your brief into a structured brief with a one-sentence key question, then logs every source and pulls usable facts with page references and verbatim excerpts | `_config/brief.md`, `_config/sources/` (plus deck types, citation rule) | `brief.md`, `source-register.md` | Is the key question the one the audience actually has? Is the ask right? Skim the facts for misreads. |
 | `02_ghost-deck` | Writes the storyline: one row per slide with its role and a full-sentence headline that makes a claim; figures only from the fact table | 01's `brief.md` and `source-register.md` (plus deck structures, slide roles) | `ghost-deck.md` | Read only the headlines. Would the audience know what to think and do? Reorder, rewrite or cut. |
 | `03_mockup-gaps` | Picks a layout for each slide, labels every block (point, form, evidence status, source), draws a grey-box mockup, and lists missing evidence | 01 and 02 outputs (plus slide layouts, diagram standards, quality rules) | `mockup.md`, `mockup.html`, `gaps.md` | Open `mockup.html`, read `gaps.md`. Either **gather and loop** or **accept and fill** (see below). |
-| `04_fill` | Writes the content of every block from facts in the register only, with a superscript citation on each figure, source footers and speaker notes | 03's `mockup.md` and `gaps.md`, 01's register and brief (plus citation rule) | `deck-content.md`, `fill-log.md` | Spot-check at least three figures against the register. Read the fill log for open placeholders. |
-| `05_writing-check` | Removes vague and AI-sounding wording. Leaves numbers, citations and placeholders exactly as they were | 04's `deck-content.md` | edited `deck-content.md`, `writing-check-log.md` | Read the log. Undo any edit that changed meaning or flattened the voice. |
-| `06_build` | Builds the deck: role layouts, your brand theme, native charts and diagrams, live footer links, speaker notes; then checks it against the quality rules | 05's `deck-content.md`, 03's `mockup.md`, 01's brief, `_config/brand.md` and `_config/brand/` | `<deck-name>.pptx`, `build-check.md` | Open the deck, read the headlines in slide sorter view, and click three footer links. |
-| `07_retro` | Records what worked, what each stage's instructions got wrong, how many loop rounds ran, and which layouts were missing | all stage outputs | `retro.md` | Edit it. It feeds the next version of the template. |
+| `04_write` | Writes the content of every block from facts in the register only, with a superscript citation on each figure, source footers and speaker notes. Then runs a quality loop: reviews and revises every line until it is clear for this audience and in your writing style, without changing a fact | 03's `mockup.md` and `gaps.md`, 01's register and brief, `_config/writing-style.md` (plus citation rule, quality guidelines) | `deck-content.md`, `write-log.md` | Spot-check at least three figures against the register. Read a few slides as the audience would, then the log: undo any revision that changed meaning. |
+| `05_build` | Builds the deck: role layouts, your brand theme, native charts and diagrams, live footer links, speaker notes; then checks it against the quality rules | 04's `deck-content.md`, 03's `mockup.md`, 01's brief, `_config/brand.md` and `_config/brand/` | `<deck-name>.pptx`, `build-check.md` | Open the deck, read the headlines in slide sorter view, and click three footer links. |
+| `06_retro` | Records what worked, what each stage's instructions got wrong, how many loop rounds ran, and which layouts were missing | all stage outputs | `retro.md` | Edit it. It feeds the next version of the template. |
 
 ### The evidence loop
 
@@ -193,7 +202,7 @@ particular figure for a particular slide, from a likely source. You then do one 
 - **Gather and loop.** Add what the gap list asks for to `_config/sources/`. Then rerun `01`, `02` and
   `03` in order: new sources get registered, headlines change if the evidence changes them, and the gap
   list is redrawn. A rerun replaces that stage's output.
-- **Accept and fill.** Mark each remaining gap "accept as placeholder" in `gaps.md`, then run `04_fill`.
+- **Accept and fill.** Mark each remaining gap "accept as placeholder" in `gaps.md`, then run `04_write`.
   Accepted gaps stay visible in the finished deck so nobody presents them by accident.
 
 Research to fill gaps happens outside this workflow. Bring the results back as sources.
@@ -206,7 +215,7 @@ stage. See `_config/citation-rule.md` for the full rule and its edge cases.
 
 ## Known limits
 
-- `06_build` names the file it must produce but not the tool that produces it. Trial runs will decide.
+- `05_build` names the file it must produce but not the tool that produces it. Trial runs will decide.
 - The five citation edge cases (E1 to E5) in `_config/citation-rule.md` are proposals that haven't been
   confirmed yet.
 - The reading-density defaults in `_config/quality-guidelines.md` are starting values, not values taken
@@ -216,5 +225,5 @@ stage. See `_config/citation-rule.md` for the full rule and its edge cases.
 
 ## Improving the template
 
-Record lessons from each deck in its `07_retro` output. Make changes to the template itself through a
+Record lessons from each deck in its `06_retro` output. Make changes to the template itself through a
 branch and a pull request. Keep project, client and personal data out of the template repo.

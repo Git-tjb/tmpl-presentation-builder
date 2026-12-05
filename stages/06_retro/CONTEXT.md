@@ -1,4 +1,4 @@
-# Stage 07: Retro
+# Stage 06: Retro
 
 **Purpose:** Record what this deck taught, while it is fresh. The retro is what the next version of this
 template is built from, especially while the template is in trial.
@@ -6,7 +6,7 @@ template is built from, especially while the template is in trial.
 ## Inputs
 | Layer | Path | Use |
 | --- | --- | --- |
-| 4 | `../01_brief-sources/output/` to `../06_build/output/` | what each stage produced |
+| 4 | `../01_brief-sources/output/` to `../05_build/output/` | what each stage produced |
 | 4 | `../03_mockup-gaps/output/gaps.md` | how many loop rounds, which gaps closed |
 | 3 | `../../_config/retro.md` | the retro's sections |
 | 3 | `../../_config/citation-rule.md` | the unconfirmed edge cases |
@@ -18,7 +18,7 @@ template is built from, especially while the template is in trial.
 3. Record which citation edge cases (E1 to E5) came up and how they were handled, so the operator can
    confirm or change them.
 4. Record which layouts were used, which were missing, and which quality defaults were broken and why.
-5. Record how the deck file was produced in `06_build`, so the contract can name it later.
+5. Record how the deck file was produced in `05_build`, so the contract can name it later.
 6. Keep Generalizable Lessons free of project, client and person names.
 
 ## Outputs

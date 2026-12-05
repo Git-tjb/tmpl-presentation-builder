@@ -7,7 +7,7 @@ version: 0.0.0
 
 ## 1. Purpose and Scope
 A workflow template for building one executive information deck argument-first: brief and sources, ghost
-deck, mockup with gap list (looped until the evidence is in), fill from sources only, writing check, and
+deck, mockup with gap list (looped until the evidence is in), written from sources only and revised for the audience and the operator's style, and
 the branded build. It is a `pipeline` with a human gate at every stage boundary (`trigger: manual`).
 
 In scope: decision, status, technical review and briefing decks, mixed decks such as monthly reviews, and
@@ -40,8 +40,9 @@ wireframes" (https://claude.ai/artifact/1QzXyMASeDAkf11BDLyQgq).
 | `_config/diagram-standards.md` | 11 diagram standards |
 | `_config/quality-guidelines.md` | slide (Q1-Q10) and deck (D1-D6) guidelines, specific-text rules |
 | `_config/citation-rule.md` | the hard rule and edge cases E1-E5 |
+| `_config/writing-style.md` | the operator's writing style, or a pointer to a style guide |
 | `_config/retro.md` | the retro's sections |
-| `stages/01_brief-sources` to `07_retro` | one `CONTEXT.md`, `output/`, and `references/` where needed |
+| `stages/01_brief-sources` to `06_retro` | one `CONTEXT.md`, `output/`, and `references/` where needed |
 | `docs/` | this design and the iteration records; never copied into an instance |
 
 ## 4. Behavior
@@ -50,20 +51,28 @@ wireframes" (https://claude.ai/artifact/1QzXyMASeDAkf11BDLyQgq).
 | `01_brief-sources` | Structure the brief, register sources, extract facts | `brief.md`, `source-register.md` |
 | `02_ghost-deck` | The argument as full-sentence headlines | `ghost-deck.md` |
 | `03_mockup-gaps` | Layout per slide, five fields per block, gap requests | `mockup.md`, `mockup.html`, `gaps.md` |
-| `04_fill` | Content from registered facts only, with superscripts and footers | `deck-content.md`, `fill-log.md` |
-| `05_writing-check` | Remove AI tells and vague wording; facts untouched | `deck-content.md`, `writing-check-log.md` |
-| `06_build` | Branded deck file and quality check | deck `.pptx`, `build-check.md` |
-| `07_retro` | What the run taught | `retro.md` |
+| `04_write` | Content from registered facts only, with superscripts and footers, revised in a quality loop until clear for the audience and in the operator's style; facts untouched by revision | `deck-content.md`, `write-log.md` |
+| `05_build` | Branded deck file and quality check | deck `.pptx`, `build-check.md` |
+| `06_retro` | What the run taught | `retro.md` |
 
 **Evidence loop.** After `03`, the operator either gathers what `gaps.md` asks for (into
 `_config/sources/`) and reruns `01`, `02`, `03`, or accepts each remaining gap as a visible placeholder and
 moves to `04`. A rerun replaces that stage's output; `01` keeps source IDs stable across rounds.
 
-**Fact flow.** `01` extracts facts with verbatim excerpts; `04` may cite only those rows; `05` must leave
-numbers, superscripts, footers and placeholders identical; `06` must not fill anything. That chain is how
+**Fact flow.** `01` extracts facts with verbatim excerpts; `04` may cite only those rows, and its quality loop
+must leave numbers, superscripts, footers and placeholders identical to its draft; `05` must not fill
+anything. That chain is how
 the citation rule is enforced without trusting any one stage.
 
-**Writing check.** `05_writing-check/references/writing-check.md` adapts the workshop's humanize-writing
+**Quality loop.** `04_write` drafts, then reviews and revises every line until it passes a quality bar:
+understood by this audience on first read, says why it matters to them, follows
+`_config/writing-style.md`, specific, fits the deck mode, and free of the tells in its writing-check
+reference. At most three rounds; a line that still fails is logged with the reason. Where the operator's
+style and a default conflict, the style wins, except the citation rule. Writing and checking were
+separate stages; they were combined so the check judges the writing against the audience and the
+operator's style, and the operator reviews once.
+
+**Writing check.** `04_write/references/writing-check.md` adapts the workshop's humanize-writing
 pass for slides. It drops that pass's "add concrete detail" step, which would conflict with the citation
 rule, and exempts slide structure (three reasons, parallel table rows) from its list rules.
 
@@ -72,12 +81,12 @@ rule, and exempts slide structure (three reasons, parallel table rows) from its 
 | --- | --- | --- |
 | AC-1 | The template is well formed, including a final retro stage | `Test-Workspace.ps1 -Template` on this folder: no FAIL or WARN |
 | AC-2 | Every relative path in the contracts resolves | `python -I _tools/links.py` on this folder: no broken links |
-| AC-3 | A dry run with a made-up brief and two made-up sources runs 01 to 07, gated, with one loop round | `manual: run each stage; confirm nothing outside that stage's output/ changed and the gap list drove the loop` |
-| AC-4 | No invented figure survives to the deck | `manual: in the dry run, leave one figure unsourced; confirm it stays a placeholder through 06 and appears in gaps.md and fill-log.md` |
+| AC-3 | A dry run with a made-up brief and two made-up sources runs 01 to 06, gated, with one loop round | `manual: run each stage; confirm nothing outside that stage's output/ changed and the gap list drove the loop` |
+| AC-4 | No invented figure survives to the deck | `manual: in the dry run, leave one figure unsourced; confirm it stays a placeholder through 05 and appears in gaps.md and write-log.md` |
 | AC-5 | No project, client or person name is in the template | `Test-Scrub.ps1 -Path <this folder>`: 0 term matches |
 
 ## 6. Known Limits
-- `06_build` names the file but not the tool that builds it; trial runs decide.
+- `05_build` names the file but not the tool that builds it; trial runs decide.
 - Citation edge cases E1-E5 are proposals the operator has not confirmed.
 - Read-mode density values and the seven-element diagram cap are unsourced starting defaults.
 - Training layouts (key terms, worked example, practice, recap) are not drawn.
