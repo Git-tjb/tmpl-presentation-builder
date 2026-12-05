@@ -11,6 +11,7 @@
 | The ask | {{who decides what, by when; one per decision}} |
 | Working answer | {{what the operator currently believes the answer is}} |
 | Constraints | {{slide limit, mandatory content, sensitivity, external audience}} |
+| Brand | {{whose brand; links to brand, tone or asset materials, or "search"; settled in brand/brand.md}} |
 
 ## Key question
 {{one sentence the deck must answer for this audience}}

@@ -12,6 +12,7 @@ never facts.
 | 4 | `../03_mockup-gaps/output/gaps.md` | which gaps were accepted as placeholders |
 | 4 | `../01_brief-sources/output/source-register.md` | the only facts allowed, with titles and URLs |
 | 4 | `../01_brief-sources/output/brief.md` | audience, their job afterwards, deck mode, the ask |
+| 4 | `../01_brief-sources/output/brand/brand.md` | the brand's tone of voice section only |
 | 3 | `../../_config/writing-style.md` | the operator's writing style and any style guide it names |
 | 3 | `../../_config/citation-rule.md` | superscripts, footers, placeholders, edge cases |
 | 3 | `../../_config/quality-guidelines.md` | Q5, Q6 and the specific-text section |
@@ -49,8 +50,9 @@ never facts.
   acronym they may not know is defined or replaced. It needs no context the slide or the speaker does not
   give.
 - **It tells this audience why it matters to them,** given the job the brief says they have afterwards.
-- **It follows the operator's writing style** in `_config/writing-style.md`. Where the style and a
-  default below conflict, the style wins, except the citation rule.
+- **It follows the brand's tone of voice and the operator's writing style** in
+  `_config/writing-style.md`. Where they conflict, the operator's style wins; where the style and a
+  default below conflict, the style wins. The citation rule always holds.
 - **It is specific, contextual and consequential,** and a full claim (Q5, Q6, specific-text section).
 - **It fits the deck mode:** short enough to take in at a glance when presented; complete enough to stand
   alone when read. Speaker notes are read aloud: sentences under about 20 words.

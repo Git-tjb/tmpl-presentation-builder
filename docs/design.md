@@ -34,7 +34,7 @@ wireframes" (https://claude.ai/artifact/1QzXyMASeDAkf11BDLyQgq).
 | `AGENTS.md`, `CLAUDE.md`, `CONTEXT.md` | identity, the `@AGENTS.md` pointer, the stage map and loop |
 | `status.yml` | work type, trigger, state, project, template |
 | `_config/brief.md`, `_config/sources/` | per-deck inputs from the operator |
-| `_config/brand.md`, `_config/brand/` | brand only: colors, type, logo, assets (from `setup/questionnaire.md`) |
+| `_config/brand/` | an optional brand package: `brand.md` (profile), `brand-sources.md`, `assets/`; blank by default |
 | `_config/deck-types-and-structures.md` | 6 types, 8 structures, monthly-review composite, executive defaults |
 | `_config/slide-roles-and-layouts.md` | 15 executive and 6 technical roles; layouts L01-L20 with block specs |
 | `_config/diagram-standards.md` | 11 diagram standards |
@@ -48,16 +48,25 @@ wireframes" (https://claude.ai/artifact/1QzXyMASeDAkf11BDLyQgq).
 ## 4. Behavior
 | Stage | Purpose | Output |
 | --- | --- | --- |
-| `01_brief-sources` | Structure the brief, register sources, extract facts | `brief.md`, `source-register.md` |
+| `01_brief-sources` | Structure the brief, register sources, extract facts, settle the brand | `brief.md`, `source-register.md`, `brand/` |
 | `02_ghost-deck` | The argument as full-sentence headlines | `ghost-deck.md` |
 | `03_mockup-gaps` | Layout per slide, five fields per block, gap requests | `mockup.md`, `mockup.html`, `gaps.md` |
 | `04_write` | Content from registered facts only, with superscripts and footers, revised in a quality loop until clear for the audience and in the operator's style; facts untouched by revision | `deck-content.md`, `write-log.md` |
-| `05_build` | Branded deck file and quality check | deck `.pptx`, `build-check.md` |
+| `05_build` | Branded deck file, quality check, reusable brand package | deck `.pptx`, `build-check.md`, `brand-package/` |
 | `06_retro` | What the run taught | `retro.md` |
 
 **Evidence loop.** After `03`, the operator either gathers what `gaps.md` asks for (into
 `_config/sources/`) and reruns `01`, `02`, `03`, or accepts each remaining gap as a visible placeholder and
 moves to `04`. A rerun replaces that stage's output; `01` keeps source IDs stable across rounds.
+
+**Brand flow.** `01` settles each brand aspect (identity, color, type, iconography, imagery, tone of voice,
+visual template) in a fixed order: an existing package in `_config/brand/`, a package the operator says is
+stored elsewhere, the operator's links and files, a quick search of official sources, then the
+questionnaire for what is still open. Every value names its source; none is guessed. `04` reads only the
+tone of voice. `05` builds from `01`'s profile and saves it, with its assets and the build's styling
+decisions, as `brand-package/`. Copied into the next instance's `_config/brand/`, that package skips the
+search and the questions. Brand is resolved inside `01` rather than in setup so every stage still writes
+only to its own `output/`.
 
 **Fact flow.** `01` extracts facts with verbatim excerpts; `04` may cite only those rows, and its quality loop
 must leave numbers, superscripts, footers and placeholders identical to its draft; `05` must not fill
@@ -89,6 +98,8 @@ rule, and exempts slide structure (three reasons, parallel table rows) from its 
 - `05_build` names the file but not the tool that builds it; trial runs decide.
 - Citation edge cases E1-E5 are proposals the operator has not confirmed.
 - Read-mode density values and the seven-element diagram cap are unsourced starting defaults.
+- The brand search needs an agent with web access, and cannot reach internal brand sites; those become
+  questions for the operator.
 - Training layouts (key terms, worked example, practice, recap) are not drawn.
 - Every stage reads several `_config` files; `slide-roles-and-layouts.md` is the largest. Watch the
   per-stage context size in trial runs.
