@@ -38,7 +38,7 @@ wireframes" (https://claude.ai/artifact/1QzXyMASeDAkf11BDLyQgq). The canvas's 20
 | `_config/brand/` | an optional brand package: `brand.md` (profile), `brand-sources.md`, `assets/`; blank by default |
 | `_config/deck-types-and-structures.md` | 6 types, 8 structures, monthly-review composite, executive defaults |
 | `_config/slide-roles-and-layouts.md` | 15 executive and 6 technical roles; layouts L01-L20 with block specs |
-| `_config/layouts/` | one grey-box archetype per layout (`l01-...html` to `l20-...html`) and `index.html` showing all |
+| `_config/layouts/` | one grey-box archetype per layout (`l01-...html` to `l20-...html`), `index.html` showing all, and `catalog.md`: each archetype's tags and the intent vocabulary |
 | `_config/diagram-standards.md` | 11 diagram standards |
 | `_config/quality-guidelines.md` | slide (Q1-Q10) and deck (D1-D6) guidelines, specific-text rules |
 | `_config/citation-rule.md` | the hard rule and edge cases E1-E5 |
@@ -51,7 +51,7 @@ wireframes" (https://claude.ai/artifact/1QzXyMASeDAkf11BDLyQgq). The canvas's 20
 | Stage | Purpose | Output |
 | --- | --- | --- |
 | `01_brief-sources` | Structure the brief, register sources, extract facts, settle the brand | `brief.md`, `source-register.md`, `brand/` |
-| `02_ghost-deck` | The argument as full-sentence headlines | `ghost-deck.md` |
+| `02_ghost-deck` | The argument as full-sentence headlines; each slide's intent and archetype options | `ghost-deck.md` |
 | `03_mockup-gaps` | Layout per slide, five fields per block, gap requests; frames start from the archetypes | `mockup.md`, `mockup.html`, `gaps.md` |
 | `04_write` | Content from registered facts only, with superscripts and footers, revised in a quality loop until clear for the audience and in the operator's style; facts untouched by revision | `deck-content.md`, `write-log.md` |
 | `05_build` | Branded deck file, quality check, reusable brand package | deck `.pptx`, `build-check.md`, `brand-package/` |
@@ -71,9 +71,14 @@ search and the questions. Brand is resolved inside `01` rather than in setup so 
 only to its own `output/`.
 
 **Archetype library.** Each layout has a rule (its row in `slide-roles-and-layouts.md`) and a drawing
-(its archetype in `_config/layouts/`). `03` copies the archetype frame for each slide and fills it in,
-which keeps mockups consistent from run to run; a slide no layout fits is drawn from scratch and marked
-`new layout`. `06` copies frames worth keeping into `layout-candidates/` with placeholder wording, and the
+(its archetype in `_config/layouts/`). `catalog.md` tags each archetype with the roles it serves, the
+intents it fits (from a fixed vocabulary), its evidence form, the deck types it suits and when to use it;
+it is the only place the role-to-layout mapping lives. `02` tags each slide's intent and lists the
+archetypes whose role and intent match, so the storyline already knows which slides have a ready layout.
+`03` picks from those options, copies the archetype frame and fills it in, which keeps mockups
+consistent from run to run; a slide no layout fits is drawn from scratch and marked
+`new layout`. `06` copies frames worth keeping into `layout-candidates/` with placeholder wording and proposed tags,
+and proposes retags where options missed the archetype the operator chose; and the
 operator adds them to the template by pull request: next free ID for a new layout, a letter suffix for a
 variant. Archetypes are structure only; brand comes from the brand package.
 

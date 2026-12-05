@@ -10,6 +10,7 @@ go and get.
 | 4 | `../02_ghost-deck/output/ghost-deck.md` | slides, roles, headlines, planned evidence |
 | 4 | `../01_brief-sources/output/source-register.md` | fact IDs and what each source covers |
 | 4 | `../01_brief-sources/output/brief.md` | deck mode and audience |
+| 3 | `../../_config/layouts/catalog.md` | what each archetype is for, to choose among a slide's options |
 | 3 | `../../_config/slide-roles-and-layouts.md` | layouts and their blocks |
 | 3 | `../../_config/layouts/` | the archetype frame for each layout used: the starting point of each `mockup.html` frame |
 | 3 | `../../_config/diagram-standards.md` | for every diagram block |
@@ -18,9 +19,10 @@ go and get.
 | 3 | `references/gap-list-template.md` | the shape of `gaps.md` |
 
 ## Process
-1. For each slide pick the layout that implements its role. Choose the chart or table form from the
-   comparison the headline makes. Note any slide that needs a layout not in the library, and mark it
-   `new layout` in `mockup.md`.
+1. For each slide pick its layout from the ghost deck's archetype options, using each option's "use
+   when" and the comparison the headline makes; choose the chart or table form from that comparison. Pick
+   outside the options only with a reason, recorded in `mockup.md`. A slide with options `none`, or that no
+   option fits, gets a layout not in the library: mark it `new layout` in `mockup.md`.
 2. For each block write its five fields: label, point, form, evidence status (have, partial, missing) and
    source (fact IDs, or the likely source when missing).
 3. Apply the density check for the deck mode. A slide over the limit is split, or its detail moves to an

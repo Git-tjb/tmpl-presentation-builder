@@ -22,7 +22,10 @@ template is built from, especially while the template is in trial.
    In Layout Candidates, list each layout worth adding to or changing in the archetype library: a
    `new layout` slide that worked, or an archetype the operator changed in a way the next deck should
    keep. Copy each one's frame from `mockup.html` into `output/layout-candidates/`, named for the proposed
-   ID, with the slide's text replaced by the archetype's placeholder wording.
+   ID, with the slide's text replaced by the archetype's placeholder wording. Give each candidate its
+   proposed catalog tags (roles, intents, evidence form, deck types, use when). Also list tag changes:
+   an archetype that served an intent it is not tagged with, or a slide whose options missed the
+   archetype the operator chose.
 5. Record how the deck file was produced in `05_build`, so the contract can name it later.
 6. Record how the brand was settled in `01_brief-sources` (existing package, operator, search,
    questionnaire), which aspects were hard to find, and whether the saved brand package was complete.
@@ -42,5 +45,6 @@ template is built from, especially while the template is in trial.
 
 ## Human Check
 Read `output/retro.md` and edit in place. Carry contract changes into the template's next iteration. To
-add a layout candidate to the library, put its frame in the template's `_config/layouts/` and its row in
-`_config/slide-roles-and-layouts.md`, through a pull request.
+add a layout candidate to the library, put its frame in the template's `_config/layouts/`, its tags in
+`_config/layouts/catalog.md` and its block spec in `_config/slide-roles-and-layouts.md`, through a pull
+request.

@@ -17,8 +17,8 @@ project: {{project}}
 | --- | --- | --- |
 
 ## Layout Candidates
-| Proposed ID | Add or change | What it is for (role) | Why it should be kept | Frame |
-| --- | --- | --- | --- | --- |
+| Proposed ID | Add, change or retag | Roles | Intents | Evidence form | Deck types | Use when | Why it should be kept | Frame |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## Starter Files
 {{Files that were missing, unused, or wrong in the manifest.}}

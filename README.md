@@ -44,7 +44,8 @@ _config/             everything you supply or tune (see below)
   sources/           your source documents
   brand/             a brand package to reuse, or your brand files and links (optional)
   writing-style.md   your writing style, or a pointer to your style guide
-  layouts/           slide archetypes: one grey-box drawing per layout, index.html shows them all
+  layouts/           slide archetypes: one grey-box drawing per layout, index.html shows them all,
+                     catalog.md tags each one by role and intent
   ...                deck types, slide roles and layouts, citation rule, quality rules, diagram rules, retro format
 stages/
   01_brief-sources/ ... 06_retro/    one folder per stage: CONTEXT.md, references/, output/
@@ -209,7 +210,7 @@ The deck is built **argument first**:
 | Stage | What it does | What it needs (inputs) | What it produces | Your check before the next stage |
 | --- | --- | --- | --- | --- |
 | `01_brief-sources` | Turns your brief into a structured brief with a one-sentence key question, then logs every source and pulls usable facts with page references and verbatim excerpts. Settles the brand: existing package, your links, a quick search, then questions | `_config/brief.md` (including the Brand field), `_config/sources/`, `_config/brand/` (plus deck types, citation rule) | `brief.md`, `source-register.md`, `brand/` (profile, sources, assets) | Is the key question the one the audience actually has? Is the ask right? Skim the facts for misreads. Check the brand sources and answer any open questions. |
-| `02_ghost-deck` | Writes the storyline: one row per slide with its role and a full-sentence headline that makes a claim; figures only from the fact table | 01's `brief.md` and `source-register.md` (plus deck structures, slide roles) | `ghost-deck.md` | Read only the headlines. Would the audience know what to think and do? Reorder, rewrite or cut. |
+| `02_ghost-deck` | Writes the storyline: one row per slide with its role, its intent and a full-sentence headline that makes a claim; figures only from the fact table. Lists the archetypes that fit each slide | 01's `brief.md` and `source-register.md` (plus deck structures, slide roles, archetype catalog) | `ghost-deck.md` | Read only the headlines. Would the audience know what to think and do? Reorder, rewrite or cut. |
 | `03_mockup-gaps` | Picks a layout for each slide, labels every block (point, form, evidence status, source), draws a grey-box mockup starting from each layout's archetype, and lists missing evidence | 01 and 02 outputs (plus slide layouts and archetypes, diagram standards, quality rules) | `mockup.md`, `mockup.html`, `gaps.md` | Open `mockup.html`, read `gaps.md`. Either **gather and loop** or **accept and fill** (see below). |
 | `04_write` | Writes the content of every block from facts in the register only, with a superscript citation on each figure, source footers and speaker notes. Then runs a quality loop: reviews and revises every line until it is clear for this audience, in the brand's tone and your writing style, without changing a fact | 03's `mockup.md` and `gaps.md`, 01's register, brief and brand tone of voice, `_config/writing-style.md` (plus citation rule, quality guidelines) | `deck-content.md`, `write-log.md` | Spot-check at least three figures against the register. Read a few slides as the audience would, then the log: undo any revision that changed meaning. |
 | `05_build` | Builds the deck: role layouts, your brand theme, native charts and diagrams, live footer links, speaker notes; then checks it against the quality rules and saves a reusable brand package | 04's `deck-content.md`, 03's `mockup.md`, 01's brief and `brand/` | `<deck-name>.pptx`, `build-check.md`, `brand-package/` | Open the deck, read the headlines in slide sorter view, and click three footer links. Save the brand package for reuse. |
@@ -236,6 +237,20 @@ so on. Open `_config/layouts/index.html` in a browser to see them all. Stage 3 s
 from its layout's archetype, so mockups look the same from deck to deck. The rule for each layout is its
 row in `_config/slide-roles-and-layouts.md`.
 
+**Tags.** `_config/layouts/catalog.md` tags every archetype:
+
+| Tag | What it holds |
+| --- | --- |
+| Roles | the slide roles it serves |
+| Intents | what a slide using it is there to do, from a fixed vocabulary: `prove-claim`, `compare-states`, `choose-option`, `explain-flow` and so on |
+| Evidence form | the form it shows the evidence in |
+| Deck types | the deck types it suits |
+| Use when | one line that tells it apart from similar archetypes |
+
+Stage 2 tags each slide in the ghost deck with an intent and lists the archetypes whose role and intent
+match, best first, or `none`. Stage 3 picks from that list. As the library grows, every new archetype
+gets tagged, so later ghost decks find it automatically.
+
 The library grows from real decks. When a slide needs a layout the library doesn't have, stage 3 draws
 it from scratch and marks it `new layout`. If it works, or you reshape an existing archetype in a way
 worth keeping, stage 6 saves that frame, without the deck's content, in
@@ -243,8 +258,12 @@ worth keeping, stage 6 saves that frame, without the deck's content, in
 
 1. Put the frame in `_config/layouts/`, named for its ID. A new layout takes the next free number (L21,
    ...). A variant of an existing one takes a letter (L03b).
-2. Add its row to `_config/slide-roles-and-layouts.md`: the role it serves and its blocks.
-3. Open a pull request on the template.
+2. Add its row to `_config/layouts/catalog.md` with its tags (the retro proposes them). If it needs an
+   intent the vocabulary doesn't have, add the intent there with a definition.
+3. Add its block spec to `_config/slide-roles-and-layouts.md`.
+4. Open a pull request on the template.
+
+The retro also proposes tag changes, for example when you chose an archetype the ghost deck didn't list.
 
 Archetypes are structure only. They carry no brand, so one library serves every brand.
 
