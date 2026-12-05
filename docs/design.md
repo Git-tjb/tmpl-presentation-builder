@@ -80,7 +80,11 @@ consistent from run to run; a slide no layout fits is drawn from scratch and mar
 `new layout`. `06` copies frames worth keeping into `layout-candidates/` with placeholder wording and proposed tags,
 and proposes retags where options missed the archetype the operator chose; and the
 operator adds them to the template by pull request: next free ID for a new layout, a letter suffix for a
-variant. Archetypes are structure only; brand comes from the brand package.
+variant. `setup/add-archetype.md` adds one from an example slide the operator drops in
+`_config/layouts/intake/` (gitignored): it breaks the slide down (headline pattern, blocks, reading order,
+emphasis, density, messaging pattern), maps it to a role and intents, checks for a near-match (variant,
+new, retag or not worth adding), drafts the archetype and its rows in `intake/`, and stops for review
+before anything joins the library. Archetypes are structure only; brand comes from the brand package.
 
 **Fact flow.** `01` extracts facts with verbatim excerpts; `04` may cite only those rows, and its quality loop
 must leave numbers, superscripts, footers and placeholders identical to its draft; `05` must not fill

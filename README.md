@@ -38,6 +38,7 @@ CONTEXT.md           stage map, stage rules, the evidence loop
 status.yml           workflow settings (manual trigger, pipeline)
 setup/
   questionnaire.md   brand questions, asked only for what nothing else settled
+  add-archetype.md   turns an example slide into a new archetype
   starter-files.yml  used by optional setup tooling; you can ignore it
 _config/             everything you supply or tune (see below)
   brief.md           your brief for this deck
@@ -46,6 +47,7 @@ _config/             everything you supply or tune (see below)
   writing-style.md   your writing style, or a pointer to your style guide
   layouts/           slide archetypes: one grey-box drawing per layout, index.html shows them all,
                      catalog.md tags each one by role and intent
+    intake/          drop an example slide here to add it as an archetype (never committed)
   ...                deck types, slide roles and layouts, citation rule, quality rules, diagram rules, retro format
 stages/
   01_brief-sources/ ... 06_retro/    one folder per stage: CONTEXT.md, references/, output/
@@ -264,6 +266,39 @@ worth keeping, stage 6 saves that frame, without the deck's content, in
 4. Open a pull request on the template.
 
 The retro also proposes tag changes, for example when you chose an archetype the ghost deck didn't list.
+
+### Adding an archetype from a slide you like
+
+If you find a slide whose layout works (in another deck, a report or a website), you can add its
+structure to the library:
+
+1. Put the slide in `_config/layouts/intake/` as a screenshot, a PDF page or a `.pptx`. Optionally add a
+   short note on what you liked about it. The folder is gitignored, so the original is never committed.
+2. Ask your agent: *"Add the slide in `_config/layouts/intake/` to the archetype library, following
+   `setup/add-archetype.md`."* Your agent needs to be able to read images, or `.pptx` files, for this.
+3. The agent breaks the slide down in `intake/breakdown.md`:
+   - the headline pattern;
+   - each block's job, form and share of the slide;
+   - the reading order;
+   - what gets the emphasis;
+   - how dense it is;
+   - the one-line messaging pattern (for example "claim, then one comparison that proves it, then the
+     consequence").
+4. It maps the slide to a role and intents from the catalog. Then it compares it with the closest
+   existing archetypes and decides one of:
+   - a **variant** of an existing one (L03b);
+   - a **new** archetype (L21);
+   - a **tag change** to an existing archetype that already has this structure;
+   - **not worth adding**.
+5. It drafts the grey-box archetype and its proposed catalog and block-spec rows in `intake/`, and stops.
+   Open the draft and check it.
+6. When you approve, it adds the archetype to `_config/layouts/`, the catalog, the block specs and the
+   index page, and you open a pull request on the template.
+
+The archetype keeps only the structure and the messaging pattern. The slide's text, numbers, logos,
+colors and fonts are replaced with placeholders, so it's safe to add a slide from another company's deck.
+Run this in the template repo (or your own copy of the template) so every later deck gets the new
+archetype.
 
 Archetypes are structure only. They carry no brand, so one library serves every brand.
 

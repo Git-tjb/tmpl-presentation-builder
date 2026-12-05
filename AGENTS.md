@@ -13,5 +13,6 @@ Read `CONTEXT.md` for the stage map and how to run a stage.
 ## Setup
 None required. `01_brief-sources` settles the brand: from a brand package in `_config/brand/` if there is
 one, otherwise from the operator's links, a quick search and `setup/questionnaire.md`.
+To add a slide archetype from an example slide the operator provides, follow `setup/add-archetype.md`.
 A dry run in this template folder uses fixture or made-up inputs only. Real project data goes only into an
 instance.

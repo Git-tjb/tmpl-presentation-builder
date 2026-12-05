@@ -3,7 +3,8 @@
 One row per slide archetype in this folder, tagged so a slide's intent can find the archetypes that fit
 it. `02_ghost-deck` reads this file to list each slide's archetype options; `03_mockup-gaps` picks from
 them. This file is the only place a layout's tags live, including which roles it serves. The block rules
-for each layout are in `../slide-roles-and-layouts.md`.
+for each layout are in `../slide-roles-and-layouts.md`. New archetypes come from retro layout candidates,
+or from an example slide the operator provides, through `../../setup/add-archetype.md`.
 
 ## How matching works
 For each slide, an archetype is an option when:
