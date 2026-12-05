@@ -5,5 +5,5 @@ wireframes" canvas. Not yet run. Next: dry run with made-up inputs (AC-3, AC-4),
 
 Open items for the operator:
 - Confirm or change citation edge cases E1-E5.
-- Decide how `06_build` produces the deck file.
+- Decide how `05_build` produces the deck file.
 - Confirm the read-mode defaults and the diagram element cap, or replace them with sourced values.
