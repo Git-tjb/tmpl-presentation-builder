@@ -2,8 +2,10 @@
 
 A **role** is the job one slide does in the argument; it fixes what the headline must claim and what kind
 of evidence goes in the body. A **layout** (L01 to L20) is the grey-box arrangement of blocks that
-implements a role. Visual reference: "Executive slide layout wireframes",
-https://claude.ai/artifact/1QzXyMASeDAkf11BDLyQgq
+implements a role. Each layout is drawn as a grey-box archetype in `layouts/` (for example
+`layouts/l03-claim-one-chart.html`; `layouts/index.html` shows them all). This file is the rule; the
+archetype is the drawing of it. A new layout gets a row here and an archetype file there, with the next
+free ID (L21, ...), or a letter suffix for a variant of an existing one (L03b).
 
 Every block in a mockup carries five fields: **role label**, **point** (what it must communicate),
 **form** (chart type, table, diagram or text), **evidence status** (have, partial, missing) and **source**

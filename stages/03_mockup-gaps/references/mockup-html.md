@@ -3,8 +3,10 @@
 The mockup shows structure, not style. It is deliberately unbranded so attention stays on the argument.
 
 - One self-contained HTML file: inline styles, no scripts, fonts or images from outside the file.
-- One frame per slide at a 16:9 ratio (for example 960 x 540 px), stacked vertically with the slide
-  number, role and layout ID above each frame.
+- Start each frame from its layout's archetype in `../../../_config/layouts/` (960 x 540 px): copy the
+  frame's markup and replace the placeholder headline and block text with this slide's. Keep the
+  archetype's positions and proportions; add or drop an optional block as the slide needs.
+- One frame per slide, stacked vertically with the slide number, role and layout ID above each frame.
 - Headline at the top of each frame as text in brackets, at the size ratio of the real slide.
 - Each block is a dashed grey box, sized and placed as in the layout. Inside it show: the label, the
   point, the form, and the evidence status and source.

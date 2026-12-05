@@ -44,7 +44,8 @@ _config/             everything you supply or tune (see below)
   sources/           your source documents
   brand/             a brand package to reuse, or your brand files and links (optional)
   writing-style.md   your writing style, or a pointer to your style guide
-  ...                deck types, slide layouts, citation rule, quality rules, diagram rules, retro format
+  layouts/           slide archetypes: one grey-box drawing per layout, index.html shows them all
+  ...                deck types, slide roles and layouts, citation rule, quality rules, diagram rules, retro format
 stages/
   01_brief-sources/ ... 06_retro/    one folder per stage: CONTEXT.md, references/, output/
 docs/                design doc and iteration notes for people maintaining the template
@@ -209,10 +210,10 @@ The deck is built **argument first**:
 | --- | --- | --- | --- | --- |
 | `01_brief-sources` | Turns your brief into a structured brief with a one-sentence key question, then logs every source and pulls usable facts with page references and verbatim excerpts. Settles the brand: existing package, your links, a quick search, then questions | `_config/brief.md` (including the Brand field), `_config/sources/`, `_config/brand/` (plus deck types, citation rule) | `brief.md`, `source-register.md`, `brand/` (profile, sources, assets) | Is the key question the one the audience actually has? Is the ask right? Skim the facts for misreads. Check the brand sources and answer any open questions. |
 | `02_ghost-deck` | Writes the storyline: one row per slide with its role and a full-sentence headline that makes a claim; figures only from the fact table | 01's `brief.md` and `source-register.md` (plus deck structures, slide roles) | `ghost-deck.md` | Read only the headlines. Would the audience know what to think and do? Reorder, rewrite or cut. |
-| `03_mockup-gaps` | Picks a layout for each slide, labels every block (point, form, evidence status, source), draws a grey-box mockup, and lists missing evidence | 01 and 02 outputs (plus slide layouts, diagram standards, quality rules) | `mockup.md`, `mockup.html`, `gaps.md` | Open `mockup.html`, read `gaps.md`. Either **gather and loop** or **accept and fill** (see below). |
+| `03_mockup-gaps` | Picks a layout for each slide, labels every block (point, form, evidence status, source), draws a grey-box mockup starting from each layout's archetype, and lists missing evidence | 01 and 02 outputs (plus slide layouts and archetypes, diagram standards, quality rules) | `mockup.md`, `mockup.html`, `gaps.md` | Open `mockup.html`, read `gaps.md`. Either **gather and loop** or **accept and fill** (see below). |
 | `04_write` | Writes the content of every block from facts in the register only, with a superscript citation on each figure, source footers and speaker notes. Then runs a quality loop: reviews and revises every line until it is clear for this audience, in the brand's tone and your writing style, without changing a fact | 03's `mockup.md` and `gaps.md`, 01's register, brief and brand tone of voice, `_config/writing-style.md` (plus citation rule, quality guidelines) | `deck-content.md`, `write-log.md` | Spot-check at least three figures against the register. Read a few slides as the audience would, then the log: undo any revision that changed meaning. |
 | `05_build` | Builds the deck: role layouts, your brand theme, native charts and diagrams, live footer links, speaker notes; then checks it against the quality rules and saves a reusable brand package | 04's `deck-content.md`, 03's `mockup.md`, 01's brief and `brand/` | `<deck-name>.pptx`, `build-check.md`, `brand-package/` | Open the deck, read the headlines in slide sorter view, and click three footer links. Save the brand package for reuse. |
-| `06_retro` | Records what worked, what each stage's instructions got wrong, how many loop rounds ran, and which layouts were missing | all stage outputs | `retro.md` | Edit it. It feeds the next version of the template. |
+| `06_retro` | Records what worked, what each stage's instructions got wrong, how many loop rounds ran, and which layouts were missing; proposes layouts to add to the archetype library | all stage outputs | `retro.md`, `layout-candidates/` | Edit it. It feeds the next version of the template. |
 
 ### The evidence loop
 
@@ -226,6 +227,26 @@ particular figure for a particular slide, from a likely source. You then do one 
   Accepted gaps stay visible in the finished deck so nobody presents them by accident.
 
 Research to fill gaps happens outside this workflow. Bring the results back as sources.
+
+### Slide archetypes
+
+`_config/layouts/` holds one grey-box archetype per slide layout (L01 to L20): title and ask, executive
+summary, claim and one chart, options comparison, roadmap, status scorecard, current versus target, and
+so on. Open `_config/layouts/index.html` in a browser to see them all. Stage 3 starts every mockup slide
+from its layout's archetype, so mockups look the same from deck to deck. The rule for each layout is its
+row in `_config/slide-roles-and-layouts.md`.
+
+The library grows from real decks. When a slide needs a layout the library doesn't have, stage 3 draws
+it from scratch and marks it `new layout`. If it works, or you reshape an existing archetype in a way
+worth keeping, stage 6 saves that frame, without the deck's content, in
+`stages/06_retro/output/layout-candidates/`. To add it to the template:
+
+1. Put the frame in `_config/layouts/`, named for its ID. A new layout takes the next free number (L21,
+   ...). A variant of an existing one takes a letter (L03b).
+2. Add its row to `_config/slide-roles-and-layouts.md`: the role it serves and its blocks.
+3. Open a pull request on the template.
+
+Archetypes are structure only. They carry no brand, so one library serves every brand.
 
 ### The citation rule
 
@@ -242,8 +263,8 @@ stage. See `_config/citation-rule.md` for the full rule and its edge cases.
   confirmed yet.
 - The reading-density defaults in `_config/quality-guidelines.md` are starting values, not values taken
   from a published source.
-- Some `_config/` files and `docs/design.md` link to reference pages hosted on claude.ai. They may not
-  open from every account. The workflow doesn't depend on them.
+- `docs/design.md` links to reference pages hosted on claude.ai. They may not open from every account.
+  The workflow doesn't depend on them.
 
 ## Improving the template
 
