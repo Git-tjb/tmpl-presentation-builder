@@ -1,0 +1,229 @@
+# Presentation Builder
+
+A step-by-step workflow for building one executive presentation with an AI coding agent. You give it a
+brief and your source documents. It gives you a branded PowerPoint deck where every figure is cited. The
+agent works one stage at a time and stops after each stage so you can review and edit before it goes on.
+
+This README is for people. The agent never reads it as instructions: its instructions are `AGENTS.md`,
+`CONTEXT.md` and each stage's `CONTEXT.md`.
+
+> **Status: in development (pre-v1.0.0).** The stages are written but haven't yet been tested on a real
+> deck. See [Known limits](#known-limits).
+
+## What ICM is, briefly
+
+This repo follows the **Interpretable Context Methodology (ICM)**. The idea is that the folder structure
+*is* the agent's program:
+
+- **Plain files hold the instructions.** Each stage folder has a `CONTEXT.md` that tells the agent what
+  to read, what to do, what to write and how to check its work. There's no code and no hidden prompt.
+- **Context comes in layers.** The root files say what the workflow is and list its stages. A stage's
+  `CONTEXT.md` names exactly which `_config/` files and earlier stage outputs it needs. The agent loads
+  those and nothing else, so it stays focused and its work can be traced.
+- **Handoffs are files.** Each stage writes to its own `output/` folder, and the next stage reads from
+  there. You can open, edit or rewrite any output before the next stage runs. The next stage picks up
+  whatever you left.
+- **A person reviews every stage.** `status.yml` says `trigger: manual`: after each stage the agent stops
+  and waits for you to say go.
+
+Because everything is Markdown in folders, any agent that can read files and follow instructions can run
+the workflow. You can also read along and see exactly why it did what it did.
+
+## Repository layout
+
+```text
+AGENTS.md            what this workflow is; the agent's entry point
+CLAUDE.md            points Claude Code at AGENTS.md
+CONTEXT.md           stage map, stage rules, the evidence loop
+status.yml           workflow settings (manual trigger, pipeline)
+setup/
+  questionnaire.md   one-time brand setup questions
+  starter-files.yml  optional files to copy into a new instance
+_config/             everything you supply or tune (see below)
+  brief.md           your brief for this deck
+  sources/           your source documents
+  brand.md, brand/   your brand settings and files
+  writing-style.md   your writing style, or a pointer to your style guide
+  ...                deck types, slide layouts, citation rule, quality rules, diagram rules, retro format
+stages/
+  01_brief-sources/ ... 06_retro/    one folder per stage: CONTEXT.md, references/, output/
+docs/                design doc and iteration notes for people maintaining the template
+```
+
+## Getting started
+
+### 1. Make your own copy for each deck
+
+Each deck gets its own copy of this template, called an **instance**. Don't run a real deck in the
+template repo itself. Its `.gitignore` drops all stage output, and real project data doesn't belong in a
+template.
+
+You can create an instance in any of these ways:
+
+- **On GitHub:** if the repo is set up as a template repository, click **Use this template**, create a
+  **private** repo named for the deck, and clone it.
+- **Without GitHub:** clone or download this repo into a new folder named for the deck, then delete its
+  `.git` folder and run `git init` if you want version control.
+- **On a machine with the workshop scripts:** run `New-Workspace.ps1 -Template presentation-builder
+  -Project <project>`. It creates the instance and fills in `status.yml`.
+
+**If you created the instance by hand,** do two things:
+
+- Remove the lines under "Template in development" from `.gitignore`. Otherwise git ignores the stage
+  output (the decks you build) in your copy.
+- Optionally fill in `project:` in `status.yml`.
+
+Keep the instance private if your sources are confidential.
+
+### 2. Add your brand (one time)
+
+The brand controls **how the deck looks**: colors, fonts, logo and assets. It never changes the slide
+structure. Every slide is built on the role layouts in `_config/slide-roles-and-layouts.md`, not on the
+layouts inside your corporate template.
+
+1. Put your corporate files in `_config/brand/`:
+   - a PowerPoint template (`.potx` or `.pptx`)
+   - logo files
+   - an icon set or diagram shape library, if you have them
+   - a brand guidelines PDF, if you have one
+2. Ask the agent to run the setup: *"Run setup/questionnaire.md with me."* It asks eight questions and
+   fills in `_config/brand.md`:
+   - template file
+   - hex colors, including which color shows emphasis and which marks "changed" in diagrams
+   - headline and body fonts, with a fallback
+   - logo placement
+   - other assets
+   - slide size
+   - default deck mode
+   - required footer items, such as a classification label or page numbers
+
+   Or fill in the table in `_config/brand.md` yourself.
+
+**If every deck you make uses the same brand,** fill in `_config/brand/` and `_config/brand.md` once in
+your own copy of the template (a private fork). Each new instance then starts with the brand already
+filled in. Don't commit a confidential corporate template to a repo that people outside your company can
+see.
+
+**Your own rules.** If your organization has its own deck rules, edit the matching file in `_config/`:
+
+| Kind of rule | File |
+| --- | --- |
+| Writing style and house style guide | `_config/writing-style.md` (see below) |
+| Slide quality defaults (text size, density, specific text) | `_config/quality-guidelines.md` |
+| Citation format | `_config/citation-rule.md` |
+| Diagram conventions | `_config/diagram-standards.md` |
+| Approved deck structures | `_config/deck-types-and-structures.md` |
+
+The stages read these files on every run, so a change applies to every deck made after it.
+
+**Your writing style.** Stage `04_write` revises the content until it is clear for the deck's audience and
+written the way you want. Tell it how you want it written in `_config/writing-style.md`: voice and tone,
+we/you/impersonal, spelling and number conventions, preferred and banned terms, acronyms your audience
+already knows, and headline style. If you already have a style guide (corporate, team or your own), put
+the file in `_config/` and name it in the first row. Anything you leave blank falls back to the defaults
+in `_config/quality-guidelines.md`. Where your style and a default conflict, your style wins. The one
+exception is the citation rule, which always applies.
+
+### 3. Write the brief and add sources (each deck)
+
+- **`_config/brief.md`:** replace the comment with your brief, in any shape: notes, an email or bullets
+  all work. Cover:
+  - who the audience is
+  - what they must do when the deck ends (decide, approve, track status, judge a design, understand a
+    situation, learn)
+  - the date and setting
+  - whether you'll present the deck or send it as a pre-read
+  - what you already believe the answer is
+  - any constraints
+
+  Anything you leave out is marked `[not stated]`. The agent doesn't guess it.
+- **`_config/sources/`:** put in the documents the deck may draw on, such as reports, data exports,
+  architecture docs and meeting notes. To use web pages, list their URLs in `_config/sources/links.md`.
+  These are the **only** facts the deck may use. If something isn't in a source, the agent leaves a
+  visible `[figure needed: ...]` placeholder rather than making up a number.
+
+## Pointing your AI agent at it
+
+Open the **instance folder** (the folder that contains `AGENTS.md`) as your workspace. Don't open a
+parent folder. Each stage refers to other files by paths relative to its own folder, and the agent finds
+its entry point at the root.
+
+| Agent | How it picks up the workflow |
+| --- | --- |
+| Claude Code (CLI or VS Code / JetBrains extension) | Start it in the instance folder (`cd <instance>` then `claude`, or open the folder in the IDE). It loads `CLAUDE.md`, which loads `AGENTS.md`. |
+| OpenAI Codex CLI, OpenCode, Cursor, GitHub Copilot agent mode, other tools that read `AGENTS.md` | Open the instance folder as the project or workspace. These tools read `AGENTS.md` at the root. |
+| Any other agent or chat tool | Tell it first: *"Read AGENTS.md, then CONTEXT.md, and follow them."* It must be able to read and write files in the folder. |
+
+Then run one stage at a time:
+
+```text
+Run stage 01_brief-sources.
+```
+
+The agent reads `stages/01_brief-sources/CONTEXT.md`, does the work, writes to that stage's `output/`
+and stops. Review the output and edit it in place if needed. Then ask for the next stage. If a session
+loses track of where it is, ask it to reread `AGENTS.md` and `CONTEXT.md` and list which stage outputs
+already exist.
+
+The build stage, `05_build`, has to create a `.pptx` file. Make sure your agent can do that, for
+example with Python and `python-pptx`, or with a PowerPoint skill or plugin.
+
+## The workflow
+
+```text
+01 Brief & sources -> 02 Ghost deck -> 03 Mockup & gaps -+-> 04 Write (quality loop) -> 05 Build -> 06 Retro
+        ^                                                |
+        +------- gaps open: add sources, rerun 01-03 ----+
+```
+
+The deck is built **argument first**:
+
+1. The storyline is fixed before any slide is designed.
+2. Every block on every slide is given a job.
+3. Content is written from cited sources only.
+4. Brand is applied last.
+
+### Stage by stage
+
+| Stage | What it does | What it needs (inputs) | What it produces | Your check before the next stage |
+| --- | --- | --- | --- | --- |
+| `01_brief-sources` | Turns your brief into a structured brief with a one-sentence key question, then logs every source and pulls usable facts with page references and verbatim excerpts | `_config/brief.md`, `_config/sources/` (plus deck types, citation rule) | `brief.md`, `source-register.md` | Is the key question the one the audience actually has? Is the ask right? Skim the facts for misreads. |
+| `02_ghost-deck` | Writes the storyline: one row per slide with its role and a full-sentence headline that makes a claim; figures only from the fact table | 01's `brief.md` and `source-register.md` (plus deck structures, slide roles) | `ghost-deck.md` | Read only the headlines. Would the audience know what to think and do? Reorder, rewrite or cut. |
+| `03_mockup-gaps` | Picks a layout for each slide, labels every block (point, form, evidence status, source), draws a grey-box mockup, and lists missing evidence | 01 and 02 outputs (plus slide layouts, diagram standards, quality rules) | `mockup.md`, `mockup.html`, `gaps.md` | Open `mockup.html`, read `gaps.md`. Either **gather and loop** or **accept and fill** (see below). |
+| `04_write` | Writes the content of every block from facts in the register only, with a superscript citation on each figure, source footers and speaker notes. Then runs a quality loop: reviews and revises every line until it is clear for this audience and in your writing style, without changing a fact | 03's `mockup.md` and `gaps.md`, 01's register and brief, `_config/writing-style.md` (plus citation rule, quality guidelines) | `deck-content.md`, `write-log.md` | Spot-check at least three figures against the register. Read a few slides as the audience would, then the log: undo any revision that changed meaning. |
+| `05_build` | Builds the deck: role layouts, your brand theme, native charts and diagrams, live footer links, speaker notes; then checks it against the quality rules | 04's `deck-content.md`, 03's `mockup.md`, 01's brief, `_config/brand.md` and `_config/brand/` | `<deck-name>.pptx`, `build-check.md` | Open the deck, read the headlines in slide sorter view, and click three footer links. |
+| `06_retro` | Records what worked, what each stage's instructions got wrong, how many loop rounds ran, and which layouts were missing | all stage outputs | `retro.md` | Edit it. It feeds the next version of the template. |
+
+### The evidence loop
+
+`03_mockup-gaps` usually ends with open gaps. Each row in `gaps.md` is a specific request, for example a
+particular figure for a particular slide, from a likely source. You then do one of two things:
+
+- **Gather and loop.** Add what the gap list asks for to `_config/sources/`. Then rerun `01`, `02` and
+  `03` in order: new sources get registered, headlines change if the evidence changes them, and the gap
+  list is redrawn. A rerun replaces that stage's output.
+- **Accept and fill.** Mark each remaining gap "accept as placeholder" in `gaps.md`, then run `04_write`.
+  Accepted gaps stay visible in the finished deck so nobody presents them by accident.
+
+Research to fill gaps happens outside this workflow. Bring the results back as sources.
+
+### The citation rule
+
+Every number, date, name or factual claim on a slide has a superscript that points to a footer line on
+the same slide. Each footer line gives the source document's title and link. Nothing is invented at any
+stage. See `_config/citation-rule.md` for the full rule and its edge cases.
+
+## Known limits
+
+- `05_build` names the file it must produce but not the tool that produces it. Trial runs will decide.
+- The five citation edge cases (E1 to E5) in `_config/citation-rule.md` are proposals that haven't been
+  confirmed yet.
+- The reading-density defaults in `_config/quality-guidelines.md` are starting values, not values taken
+  from a published source.
+- Some `_config/` files and `docs/design.md` link to reference pages hosted on claude.ai. They may not
+  open from every account. The workflow doesn't depend on them.
+
+## Improving the template
+
+Record lessons from each deck in its `06_retro` output. Make changes to the template itself through a
+branch and a pull request. Keep project, client and personal data out of the template repo.

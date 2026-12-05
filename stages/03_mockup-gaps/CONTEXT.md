@@ -46,7 +46,7 @@ go and get.
 Open `mockup.html` and read `gaps.md`. Then choose one:
 - **Gather and loop:** add what the gap list asks for to `../../_config/sources/`, then rerun `01`, `02`
   and `03`.
-- **Accept and fill:** mark each remaining gap "accept as placeholder" in `gaps.md`, then run `04_fill`.
+- **Accept and fill:** mark each remaining gap "accept as placeholder" in `gaps.md`, then run `04_write`.
 
 ## Common Failure Modes
 - Choosing a layout for looks rather than for the role.
