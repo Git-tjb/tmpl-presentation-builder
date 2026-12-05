@@ -1,0 +1,8 @@
+schema_version: 1
+# Paths in `from` are relative to the project's folder in the bound KB vault (schema.md §13).
+# Both are optional: the operator can also write the brief and drop sources in directly.
+files:
+  - from: "Presentation Brief.md"
+    to: _config/brief.md
+    required: false
+    note: "The operator's brief for this deck, in any shape; 01_brief-sources structures it"

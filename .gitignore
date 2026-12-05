@@ -1,0 +1,19 @@
+.env
+*.local.*
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Template in development: dry run output is never committed (schema.md section 10).
+# New-Workspace drops these lines from an instance's .gitignore.
+stages/*/output/*
+!stages/*/output/.gitkeep
+__pycache__/
+
+# Template in development: dry run output is never committed (schema.md section 10).
+# New-Workspace drops these lines from an instance's .gitignore.
+**/output/*
+!**/output/.gitkeep
+.env
+__pycache__/
