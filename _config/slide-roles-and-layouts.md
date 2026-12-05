@@ -2,41 +2,44 @@
 
 A **role** is the job one slide does in the argument; it fixes what the headline must claim and what kind
 of evidence goes in the body. A **layout** (L01 to L20) is the grey-box arrangement of blocks that
-implements a role. Visual reference: "Executive slide layout wireframes",
-https://claude.ai/artifact/1QzXyMASeDAkf11BDLyQgq
+implements a role. Each layout is drawn as a grey-box archetype in `layouts/` (for example
+`layouts/l03-claim-one-chart.html`; `layouts/index.html` shows them all). This file is the rule; the
+archetype is the drawing of it. Which archetypes serve which role and intent is in `layouts/catalog.md`.
+A new layout gets a block-spec row here, an archetype file and a catalog row there, with the next free ID
+(L21, ...), or a letter suffix for a variant of an existing one (L03b).
 
 Every block in a mockup carries five fields: **role label**, **point** (what it must communicate),
 **form** (chart type, table, diagram or text), **evidence status** (have, partial, missing) and **source**
 (register ID, or the likely source when missing).
 
 ## Executive roles
-| Role | The headline must say | Default evidence form | Layouts |
-| --- | --- | --- | --- |
-| Title and ask | What you want from this audience, by when | Text only | L01 |
-| Executive summary | The answer, plus two to four reasons | Grouped text; optional single key number | L02 |
-| Context | The situation the audience already agrees with | One fact, chart or image they recognize | L03, L04, L05 |
-| Complication | What changed or what is at stake, with a number | One chart showing the change or gap | L03, L04, L05 |
-| Evidence | One supporting claim as a full sentence | One chart, side-by-side, or compact table, chosen by the comparison | L03, L04, L05 |
-| Options comparison | Which option wins and on which criterion | Options-by-criteria matrix, winner marked | L06 |
-| Recommendation | What to do and the main reason | Short rationale plus expected result | L07 |
-| Risks | The biggest risk and how it is contained | Risk list: likelihood, impact, mitigation | L08 |
-| Roadmap | When the outcome arrives and what gates it | Timeline with milestones and decision gates | L09 |
-| Status scorecard | Overall state, and which items need attention | Workstreams by state, exceptions marked | L10 |
-| Diagram | What the structure or flow is, and the one thing to notice | Architecture or process diagram with callouts | L11 |
-| Key judgment | The judgment and its confidence level | Judgment, likelihood term, basis, what would change it | L12 |
-| Decision and next steps | The decision needed, by whom, by when | Ask list with owners and dates | L13 |
-| Worked example | The concept applied to one real case | Annotated example | (not drawn) |
-| Appendix reference | A label for what this block lets them look up | Labeled chunks of one information type | L14 |
+| Role | The headline must say | Default evidence form |
+| --- | --- | --- |
+| Title and ask | What you want from this audience, by when | Text only |
+| Executive summary | The answer, plus two to four reasons | Grouped text; optional single key number |
+| Context | The situation the audience already agrees with | One fact, chart or image they recognize |
+| Complication | What changed or what is at stake, with a number | One chart showing the change or gap |
+| Evidence | One supporting claim as a full sentence | One chart, side-by-side, or compact table, chosen by the comparison |
+| Options comparison | Which option wins and on which criterion | Options-by-criteria matrix, winner marked |
+| Recommendation | What to do and the main reason | Short rationale plus expected result |
+| Risks | The biggest risk and how it is contained | Risk list: likelihood, impact, mitigation |
+| Roadmap | When the outcome arrives and what gates it | Timeline with milestones and decision gates |
+| Status scorecard | Overall state, and which items need attention | Workstreams by state, exceptions marked |
+| Diagram | What the structure or flow is, and the one thing to notice | Architecture or process diagram with callouts |
+| Key judgment | The judgment and its confidence level | Judgment, likelihood term, basis, what would change it |
+| Decision and next steps | The decision needed, by whom, by when | Ask list with owners and dates |
+| Worked example | The concept applied to one real case | Annotated example |
+| Appendix reference | A label for what this block lets them look up | Labeled chunks of one information type |
 
 ## Technical explanation roles
-| Role | The headline must say | Default form | Layout |
-| --- | --- | --- | --- |
-| Current versus target | What changes between today and the target, and why it matters | Two diagrams, identical positions; elements marked new, changed, retired | L15 |
-| Deployment scenarios | Which deployment fits which condition | Two or three small diagrams in one notation, comparison strip underneath | L16 |
-| Functional architecture | How the functions fit together, and which part is in scope | Layered capability map, one-line responsibility per function | L17 |
-| Function explainer | What one function does and why it matters to this audience | Inputs, function, outputs, plus key facts with sources | L18 |
-| Implementation differences | Where two implementations diverge, and what each difference costs or buys | Aligned flows, numbered differences, impact table | L19 |
-| Appendix detail | A label for the zoomed-in area | Locator thumbnail, detailed diagram, element table | L20 |
+| Role | The headline must say | Default form |
+| --- | --- | --- |
+| Current versus target | What changes between today and the target, and why it matters | Two diagrams, identical positions; elements marked new, changed, retired |
+| Deployment scenarios | Which deployment fits which condition | Two or three small diagrams in one notation, comparison strip underneath |
+| Functional architecture | How the functions fit together, and which part is in scope | Layered capability map, one-line responsibility per function |
+| Function explainer | What one function does and why it matters to this audience | Inputs, function, outputs, plus key facts with sources |
+| Implementation differences | Where two implementations diverge, and what each difference costs or buys | Aligned flows, numbered differences, impact table |
+| Appendix detail | A label for the zoomed-in area | Locator thumbnail, detailed diagram, element table |
 
 ## Layout block specs
 Blocks are listed top to bottom, left to right. "Headline" is always a full-sentence claim, at most two lines.

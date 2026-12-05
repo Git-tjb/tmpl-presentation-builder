@@ -38,13 +38,17 @@ CONTEXT.md           stage map, stage rules, the evidence loop
 status.yml           workflow settings (manual trigger, pipeline)
 setup/
   questionnaire.md   brand questions, asked only for what nothing else settled
+  add-archetype.md   turns an example slide into a new archetype
   starter-files.yml  used by optional setup tooling; you can ignore it
 _config/             everything you supply or tune (see below)
   brief.md           your brief for this deck
   sources/           your source documents
   brand/             a brand package to reuse, or your brand files and links (optional)
   writing-style.md   your writing style, or a pointer to your style guide
-  ...                deck types, slide layouts, citation rule, quality rules, diagram rules, retro format
+  layouts/           slide archetypes: one grey-box drawing per layout, index.html shows them all,
+                     catalog.md tags each one by role and intent
+    intake/          drop an example slide here to add it as an archetype (never committed)
+  ...                deck types, slide roles and layouts, citation rule, quality rules, diagram rules, retro format
 stages/
   01_brief-sources/ ... 06_retro/    one folder per stage: CONTEXT.md, references/, output/
 docs/                design doc and iteration notes for people maintaining the template
@@ -208,11 +212,11 @@ The deck is built **argument first**:
 | Stage | What it does | What it needs (inputs) | What it produces | Your check before the next stage |
 | --- | --- | --- | --- | --- |
 | `01_brief-sources` | Turns your brief into a structured brief with a one-sentence key question, then logs every source and pulls usable facts with page references and verbatim excerpts. Settles the brand: existing package, your links, a quick search, then questions | `_config/brief.md` (including the Brand field), `_config/sources/`, `_config/brand/` (plus deck types, citation rule) | `brief.md`, `source-register.md`, `brand/` (profile, sources, assets) | Is the key question the one the audience actually has? Is the ask right? Skim the facts for misreads. Check the brand sources and answer any open questions. |
-| `02_ghost-deck` | Writes the storyline: one row per slide with its role and a full-sentence headline that makes a claim; figures only from the fact table | 01's `brief.md` and `source-register.md` (plus deck structures, slide roles) | `ghost-deck.md` | Read only the headlines. Would the audience know what to think and do? Reorder, rewrite or cut. |
-| `03_mockup-gaps` | Picks a layout for each slide, labels every block (point, form, evidence status, source), draws a grey-box mockup, and lists missing evidence | 01 and 02 outputs (plus slide layouts, diagram standards, quality rules) | `mockup.md`, `mockup.html`, `gaps.md` | Open `mockup.html`, read `gaps.md`. Either **gather and loop** or **accept and fill** (see below). |
+| `02_ghost-deck` | Writes the storyline: one row per slide with its role, its intent and a full-sentence headline that makes a claim; figures only from the fact table. Lists the archetypes that fit each slide | 01's `brief.md` and `source-register.md` (plus deck structures, slide roles, archetype catalog) | `ghost-deck.md` | Read only the headlines. Would the audience know what to think and do? Reorder, rewrite or cut. |
+| `03_mockup-gaps` | Picks a layout for each slide, labels every block (point, form, evidence status, source), draws a grey-box mockup starting from each layout's archetype, and lists missing evidence | 01 and 02 outputs (plus slide layouts and archetypes, diagram standards, quality rules) | `mockup.md`, `mockup.html`, `gaps.md` | Open `mockup.html`, read `gaps.md`. Either **gather and loop** or **accept and fill** (see below). |
 | `04_write` | Writes the content of every block from facts in the register only, with a superscript citation on each figure, source footers and speaker notes. Then runs a quality loop: reviews and revises every line until it is clear for this audience, in the brand's tone and your writing style, without changing a fact | 03's `mockup.md` and `gaps.md`, 01's register, brief and brand tone of voice, `_config/writing-style.md` (plus citation rule, quality guidelines) | `deck-content.md`, `write-log.md` | Spot-check at least three figures against the register. Read a few slides as the audience would, then the log: undo any revision that changed meaning. |
 | `05_build` | Builds the deck: role layouts, your brand theme, native charts and diagrams, live footer links, speaker notes; then checks it against the quality rules and saves a reusable brand package | 04's `deck-content.md`, 03's `mockup.md`, 01's brief and `brand/` | `<deck-name>.pptx`, `build-check.md`, `brand-package/` | Open the deck, read the headlines in slide sorter view, and click three footer links. Save the brand package for reuse. |
-| `06_retro` | Records what worked, what each stage's instructions got wrong, how many loop rounds ran, and which layouts were missing | all stage outputs | `retro.md` | Edit it. It feeds the next version of the template. |
+| `06_retro` | Records what worked, what each stage's instructions got wrong, how many loop rounds ran, and which layouts were missing; proposes layouts to add to the archetype library | all stage outputs | `retro.md`, `layout-candidates/` | Edit it. It feeds the next version of the template. |
 
 ### The evidence loop
 
@@ -226,6 +230,77 @@ particular figure for a particular slide, from a likely source. You then do one 
   Accepted gaps stay visible in the finished deck so nobody presents them by accident.
 
 Research to fill gaps happens outside this workflow. Bring the results back as sources.
+
+### Slide archetypes
+
+`_config/layouts/` holds one grey-box archetype per slide layout (L01 to L20): title and ask, executive
+summary, claim and one chart, options comparison, roadmap, status scorecard, current versus target, and
+so on. Open `_config/layouts/index.html` in a browser to see them all. Stage 3 starts every mockup slide
+from its layout's archetype, so mockups look the same from deck to deck. The rule for each layout is its
+row in `_config/slide-roles-and-layouts.md`.
+
+**Tags.** `_config/layouts/catalog.md` tags every archetype:
+
+| Tag | What it holds |
+| --- | --- |
+| Roles | the slide roles it serves |
+| Intents | what a slide using it is there to do, from a fixed vocabulary: `prove-claim`, `compare-states`, `choose-option`, `explain-flow` and so on |
+| Evidence form | the form it shows the evidence in |
+| Deck types | the deck types it suits |
+| Use when | one line that tells it apart from similar archetypes |
+
+Stage 2 tags each slide in the ghost deck with an intent and lists the archetypes whose role and intent
+match, best first, or `none`. Stage 3 picks from that list. As the library grows, every new archetype
+gets tagged, so later ghost decks find it automatically.
+
+The library grows from real decks. When a slide needs a layout the library doesn't have, stage 3 draws
+it from scratch and marks it `new layout`. If it works, or you reshape an existing archetype in a way
+worth keeping, stage 6 saves that frame, without the deck's content, in
+`stages/06_retro/output/layout-candidates/`. To add it to the template:
+
+1. Put the frame in `_config/layouts/`, named for its ID. A new layout takes the next free number (L21,
+   ...). A variant of an existing one takes a letter (L03b).
+2. Add its row to `_config/layouts/catalog.md` with its tags (the retro proposes them). If it needs an
+   intent the vocabulary doesn't have, add the intent there with a definition.
+3. Add its block spec to `_config/slide-roles-and-layouts.md`.
+4. Open a pull request on the template.
+
+The retro also proposes tag changes, for example when you chose an archetype the ghost deck didn't list.
+
+### Adding an archetype from a slide you like
+
+If you find a slide whose layout works (in another deck, a report or a website), you can add its
+structure to the library:
+
+1. Put the slide in `_config/layouts/intake/` as a screenshot, a PDF page or a `.pptx`. Optionally add a
+   short note on what you liked about it. The folder is gitignored, so the original is never committed.
+2. Ask your agent: *"Add the slide in `_config/layouts/intake/` to the archetype library, following
+   `setup/add-archetype.md`."* Your agent needs to be able to read images, or `.pptx` files, for this.
+3. The agent breaks the slide down in `intake/breakdown.md`:
+   - the headline pattern;
+   - each block's job, form and share of the slide;
+   - the reading order;
+   - what gets the emphasis;
+   - how dense it is;
+   - the one-line messaging pattern (for example "claim, then one comparison that proves it, then the
+     consequence").
+4. It maps the slide to a role and intents from the catalog. Then it compares it with the closest
+   existing archetypes and decides one of:
+   - a **variant** of an existing one (L03b);
+   - a **new** archetype (L21);
+   - a **tag change** to an existing archetype that already has this structure;
+   - **not worth adding**.
+5. It drafts the grey-box archetype and its proposed catalog and block-spec rows in `intake/`, and stops.
+   Open the draft and check it.
+6. When you approve, it adds the archetype to `_config/layouts/`, the catalog, the block specs and the
+   index page, and you open a pull request on the template.
+
+The archetype keeps only the structure and the messaging pattern. The slide's text, numbers, logos,
+colors and fonts are replaced with placeholders, so it's safe to add a slide from another company's deck.
+Run this in the template repo (or your own copy of the template) so every later deck gets the new
+archetype.
+
+Archetypes are structure only. They carry no brand, so one library serves every brand.
 
 ### The citation rule
 
@@ -242,8 +317,8 @@ stage. See `_config/citation-rule.md` for the full rule and its edge cases.
   confirmed yet.
 - The reading-density defaults in `_config/quality-guidelines.md` are starting values, not values taken
   from a published source.
-- Some `_config/` files and `docs/design.md` link to reference pages hosted on claude.ai. They may not
-  open from every account. The workflow doesn't depend on them.
+- `docs/design.md` links to reference pages hosted on claude.ai. They may not open from every account.
+  The workflow doesn't depend on them.
 
 ## Improving the template
 

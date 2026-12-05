@@ -16,6 +16,10 @@ project: {{project}}
 | Stage | What the contract got wrong or left out | Suggested change |
 | --- | --- | --- |
 
+## Layout Candidates
+| Proposed ID | Add, change or retag | Roles | Intents | Evidence form | Deck types | Use when | Why it should be kept | Frame |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
 ## Starter Files
 {{Files that were missing, unused, or wrong in the manifest.}}
 

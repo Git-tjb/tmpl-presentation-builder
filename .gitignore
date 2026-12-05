@@ -5,6 +5,10 @@ Thumbs.db
 desktop.ini
 ~$*
 
+# Example slides for setup/add-archetype.md: never committed.
+_config/layouts/intake/*
+!_config/layouts/intake/.gitkeep
+
 # Template in development: dry run output is never committed (schema.md section 10).
 # New-Workspace drops these lines from an instance's .gitignore.
 stages/*/output/*
